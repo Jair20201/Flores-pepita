@@ -1,45 +1,62 @@
-const jardin = document.getElementById('jardin');
-const mensajeFinal = document.getElementById('mensaje-final');
+const contenedorMensajes = document.getElementById('contenedor-mensajes');
 
-const colores = ['#ff6b81', '#ff8fa3', '#ffb3c1', '#f72585', '#ff4d6d'];
-const totalFlores = 12;
+// Tus frases originales (añadí un par más para variedad)
+const frases = [
+  "ME GUSTAS",
+  "ERES MUY KINDA",
+  "ME ENCANTAS",
+  "AMO TUS BESOS",
+  "AMO VERTE",
+  "ERES LO MEJOR QUE TENGO",
+  "MI VIDA",
+  "TE QUIERO MUCHO"
+];
 
-function crearFlor(indice) {
-  const flor = document.createElement('div');
-  flor.classList.add('flor');
+// Colores bonitos para las letras
+const colores = [
+  '#ff6b81', // Rosa fuerte
+  '#ffd166', // Amarillo suave
+  '#845ef7', // Morado
+  '#69db7c', // Verde menta
+  '#f783ac', // Rosa claro
+  '#4dabf7'  // Azul cielo
+];
 
-  const posX = (indice / totalFlores) * 85 + 5 + (Math.random() * 6 - 3);
-  flor.style.left = `${posX}%`;
+function crearMensajeFlotante() {
+  const mensaje = document.createElement('div');
+  mensaje.classList.add('mensaje-flotante');
+  
+  // Elegir frase aleatoria
+  const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+  mensaje.textContent = fraseAleatoria;
+  
+  // Elegir color aleatorio
+  const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+  mensaje.style.color = colorAleatorio;
 
-  const alturaTallo = 90 + Math.random() * 120;
-  const colorPetalo = colores[indice % colores.length];
+  // Posición horizontal aleatoria (evitando los bordes)
+  const posX = Math.random() * 70 + 10; 
+  mensaje.style.left = `${posX}%`;
 
-  flor.innerHTML = `
-    <svg class="cabeza-flor" viewBox="0 0 100 100">
-      <g fill="${colorPetalo}">
-        <circle cx="50" cy="20" r="15"/>
-        <circle cx="76" cy="35" r="15"/>
-        <circle cx="76" cy="65" r="15"/>
-        <circle cx="50" cy="80" r="15"/>
-        <circle cx="24" cy="65" r="15"/>
-        <circle cx="24" cy="35" r="15"/>
-      </g>
-      <circle cx="50" cy="50" r="14" fill="#ffd166"/>
-    </svg>
-    <div class="tallo" style="height: ${alturaTallo}px;"></div>
-  `;
+  // Duración aleatoria de la animación (velocidad)
+  const duracion = Math.random() * 6 + 7; // Entre 7 y 13 segundos
+  mensaje.style.animationDuration = `${duracion}s`;
+  
+  // Retraso aleatorio para que no salgan todas juntas
+  const delay = Math.random() * 2; // Entre 0 y 2 segundos
+  mensaje.style.animationDelay = `${delay}s`
 
-  flor.style.animationDuration = '1.5s';
-  jardin.appendChild(flor);
-}
+  // Añadir el mensaje al contenedor
+  contenedorMensajes.appendChild(mensaje);
 
-for (let i = 0; i < totalFlores; i++) {
+  // Eliminar el elemento del DOM después de que termine la animación para no saturar la memoria
   setTimeout(() => {
-    crearFlor(i);
-  }, i * 300);
+    mensaje.remove();
+  }, (duracion + delay) * 1000);
 }
 
-const tiempoTotal = totalFlores * 300 + 1200;
-setTimeout(() => {
-  mensajeFinal.classList.add('visible');
-}, tiempoTotal);
+// Crear un mensaje nuevo cada cierto tiempo (ej. cada 2 segundos y medio)
+setInterval(crearMensajeFlotante, 2500);
+
+// Crear uno inmediatamente al cargar
+crearMensajeFlotante();
