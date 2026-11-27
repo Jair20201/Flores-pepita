@@ -5,12 +5,13 @@
 }
 
 body {
-  background-color: #050505; /* Fondo casi negro */
+  background-color: #050505;
   height: 100vh;
   overflow: hidden;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: white;
   position: relative;
+  user-select: none; /* Evita que se seleccione el texto al tocar rápido */
 }
 
 #fondo-estrellas {
@@ -35,35 +36,36 @@ body {
 #contenedor-mensajes {
   position: absolute;
   inset: 0;
-  pointer-events: none; /* Para que no estorben si se toca la pantalla */
+  pointer-events: none;
 }
 
-/* Clase para cada mensaje flotante individual */
 .mensaje-flotante {
   position: absolute;
-  font-size: 2.5rem; /* Tamaño grande */
-  font-weight: 800; /* Negrita */
+  bottom: 0; /* Ahora arrancan desde abajo */
+  transform: translateX(-50%); /* Centra el texto respecto a su posición */
+  font-size: clamp(1.2rem, 5vw, 2.2rem); /* Tamaño adaptable para PC y celular */
+  font-weight: 800;
   text-transform: uppercase;
-  text-shadow: 0 0 10px currentColor, 0 0 20px rgba(0,0,0,0.5);
+  text-align: center;
+  text-shadow: 0 0 10px currentColor, 0 0 20px rgba(0,0,0,0.8);
   opacity: 0;
   white-space: nowrap;
   animation: flotarArriba linear forwards;
 }
 
-/* Animación clave: sube y desaparece */
 @keyframes flotarArriba {
   0% {
-    transform: translateY(20px) scale(0.8);
+    transform: translate(-50%, 40px) scale(0.85);
     opacity: 0;
   }
-  10% {
+  12% {
     opacity: 1;
   }
-  90% {
+  85% {
     opacity: 1;
   }
   100% {
-    transform: translateY(-100vh) scale(1.2);
+    transform: translate(-50%, -95vh) scale(1.1);
     opacity: 0;
   }
 }
