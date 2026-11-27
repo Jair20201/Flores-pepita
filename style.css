@@ -5,93 +5,65 @@
 }
 
 body {
-  background: radial-gradient(circle at center, #2b0938 0%, #0d0214 100%);
+  background-color: #050505; /* Fondo casi negro */
   height: 100vh;
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
   position: relative;
 }
 
-#jardin {
+#fondo-estrellas {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+    radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+  background-size: 550px 550px, 350px 350px, 250px 250px;
+  background-position: 0 0, 40px 60px, 130px 270px;
+  animation: parpadear 6s infinite alternate;
+  opacity: 0.7;
+  z-index: -1;
+}
+
+@keyframes parpadear {
+  0% { opacity: 0.5; }
+  100% { opacity: 0.9; }
+}
+
+#contenedor-mensajes {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  pointer-events: none; /* Para que no estorben si se toca la pantalla */
 }
 
-.flor {
+/* Clase para cada mensaje flotante individual */
+.mensaje-flotante {
   position: absolute;
-  bottom: -100px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: crecer ease-out forwards;
+  font-size: 2.5rem; /* Tamaño grande */
+  font-weight: 800; /* Negrita */
+  text-transform: uppercase;
+  text-shadow: 0 0 10px currentColor, 0 0 20px rgba(0,0,0,0.5);
+  opacity: 0;
+  white-space: nowrap;
+  animation: flotarArriba linear forwards;
 }
 
-.cabeza-flor {
-  width: 60px;
-  height: 60px;
-  filter: drop-shadow(0 0 12px rgba(255, 107, 129, 0.7));
-  animation: florecer 1.2s ease-out forwards, girar 10s linear infinite;
-}
-
-.tallo {
-  width: 4px;
-  height: 140px;
-  background: linear-gradient(to top, #1b4332, #40916c);
-  border-radius: 4px;
-}
-
-@keyframes crecer {
+/* Animación clave: sube y desaparece */
+@keyframes flotarArriba {
   0% {
-    transform: translateY(0) scale(0.4);
+    transform: translateY(20px) scale(0.8);
     opacity: 0;
   }
-  100% {
-    transform: translateY(-140px) scale(1);
+  10% {
     opacity: 1;
   }
-}
-
-@keyframes florecer {
-  0% {
-    transform: scale(0);
+  90% {
+    opacity: 1;
   }
   100% {
-    transform: scale(1);
+    transform: translateY(-100vh) scale(1.2);
+    opacity: 0;
   }
-}
-
-@keyframes girar {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-#mensaje-final {
-  z-index: 20;
-  text-align: center;
-  padding: 25px 35px;
-  background: rgba(31, 19, 38, 0.85);
-  border: 2px solid rgba(255, 105, 180, 0.5);
-  border-radius: 25px;
-  box-shadow: 0 0 40px rgba(255, 0, 128, 0.4);
-  opacity: 0;
-  transform: scale(0.8);
-  transition: opacity 1.5s ease, transform 1.5s ease;
-  pointer-events: none;
-  max-width: 90%;
-}
-
-#mensaje-final.visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-#mensaje-final h1 {
-  color: #ff6b81;
-  font-size: 28px;
-  text-shadow: 0 0 15px rgba(255, 107, 129, 0.8);
-  line-height: 1.3;
 }
