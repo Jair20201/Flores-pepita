@@ -1,9 +1,8 @@
 const contenedorMensajes = document.getElementById('contenedor-mensajes');
 
-// Tus frases originales (añadí un par más para variedad)
 const frases = [
   "ME GUSTAS",
-  "ERES MUY KINDA",
+  "ERES MUY LINDA",
   "ME ENCANTAS",
   "AMO TUS BESOS",
   "AMO VERTE",
@@ -12,51 +11,62 @@ const frases = [
   "TE QUIERO MUCHO"
 ];
 
-// Colores bonitos para las letras
 const colores = [
-  '#ff6b81', // Rosa fuerte
-  '#ffd166', // Amarillo suave
-  '#845ef7', // Morado
-  '#69db7c', // Verde menta
-  '#f783ac', // Rosa claro
-  '#4dabf7'  // Azul cielo
+  '#ff6b81',
+  '#ffd166',
+  '#845ef7',
+  '#69db7c',
+  '#f783ac',
+  '#4dabf7'
 ];
 
-function crearMensajeFlotante() {
+const iconosCorazon = ['❤️', '💖', '💘', '💓', '💗', '✨'];
+
+function crearMensajeFlotante(xPersonalizado = null, yPersonalizado = null) {
+  // Crear texto flotante
   const mensaje = document.createElement('div');
   mensaje.classList.add('mensaje-flotante');
-  
-  // Elegir frase aleatoria
-  const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
-  mensaje.textContent = fraseAleatoria;
-  
-  // Elegir color aleatorio
-  const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
-  mensaje.style.color = colorAleatorio;
+  mensaje.textContent = frases[Math.floor(Math.random() * frases.length)];
+  mensaje.style.color = colores[Math.floor(Math.random() * colores.length)];
 
-  // Posición horizontal aleatoria (evitando los bordes)
-  const posX = Math.random() * 70 + 10; 
-  mensaje.style.left = `${posX}%`;
+  // Crear corazón flotante acompañante
+  const corazon = document.createElement('div');
+  corazon.classList.add('corazon-flotante');
+  corazon.textContent = iconosCorazon[Math.floor(Math.random() * iconosCorazon.length)];
 
-  // Duración aleatoria de la animación (velocidad)
-  const duracion = Math.random() * 6 + 7; // Entre 7 y 13 segundos
+  if (xPersonalizado !== null && yPersonalizado !== null) {
+    mensaje.style.left = `${xPersonalizado}px`;
+    mensaje.style.bottom = `${window.innerHeight - yPersonalizado}px`;
+    
+    corazon.style.left = `${xPersonalizado + (Math.random() * 40 - 20)}px`;
+    corazon.style.bottom = `${window.innerHeight - yPersonalizado}px`;
+  } else {
+    const posX = Math.random() * 60 + 20;
+    mensaje.style.left = `${posX}%`;
+    
+    corazon.style.left = `${posX + (Math.random() * 10 - 5)}%`;
+  }
+
+  const duracion = Math.random() * 4 + 6;
   mensaje.style.animationDuration = `${duracion}s`;
-  
-  // Retraso aleatorio para que no salgan todas juntas
-  const delay = Math.random() * 2; // Entre 0 y 2 segundos
-  mensaje.style.animationDelay = `${delay}s`
+  corazon.style.animationDuration = `${duracion - 1}s`;
 
-  // Añadir el mensaje al contenedor
   contenedorMensajes.appendChild(mensaje);
+  contenedorMensajes.appendChild(corazon);
 
-  // Eliminar el elemento del DOM después de que termine la animación para no saturar la memoria
   setTimeout(() => {
     mensaje.remove();
-  }, (duracion + delay) * 1000);
+    corazon.remove();
+  }, duracion * 1000);
 }
 
-// Crear un mensaje nuevo cada cierto tiempo (ej. cada 2 segundos y medio)
-setInterval(crearMensajeFlotante, 2500);
+// Lluvia automática de mensajes y corazones cada 2 segundos
+setInterval(() => crearMensajeFlotante(), 2000);
 
-// Crear uno inmediatamente al cargar
+// Al tocar o hacer clic en la pantalla, brotan textos y corazones justo ahí
+document.addEventListener('pointerdown', (e) => {
+  crearMensajeFlotante(e.clientX, e.clientY);
+});
+
+// Mensaje inicial
 crearMensajeFlotante();
